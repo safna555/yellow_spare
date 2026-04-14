@@ -1,0 +1,1266 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}{{ product.title }} | Yellow Spare Parts{% endblock %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== ROOT ===== */
+:root {
+    --yellow: #F7C600;
+    --yellow-dark: #d4a900;
+    --red: #c5161c;
+    --dark: #111111;
+    --dark-2: #1a1a1a;
+    --dark-3: #242424;
+    --mid: #333333;
+    --light-gray: #f4f4f4;
+    --border: #e8e8e8;
+    --text-main: #111;
+    --text-muted: #777;
+    --white: #ffffff;
+    --radius: 14px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb__section {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 60%, #1f1a00 100%);
+    padding: 70px 0 50px;
+    position: relative;
+    overflow: hidden;
+}
+.breadcrumb__section::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(247,198,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.breadcrumb__section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+.breadcrumb__section h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.breadcrumb__section a { color: var(--yellow); font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 1px; }
+.breadcrumb__section span { color: rgba(255,255,255,0.5); margin: 0 8px; }
+
+/* ===== DETAIL SECTION ===== */
+.detail__section {
+    background: var(--light-gray);
+    padding: 60px 0 80px;
+}
+
+/* ===== TWO-COLUMN LAYOUT ===== */
+.detail__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+@media (max-width: 900px) { .detail__grid { grid-template-columns: 1fr; } }
+
+/* ===== GALLERY ===== */
+.gallery__wrap {
+    position: sticky;
+    top: 24px;
+}
+
+.gallery__main {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    cursor: zoom-in;
+}
+
+.gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+}
+
+.gallery__main:hover img {
+    transform: scale(1.05);
+}
+
+.gallery__zoom-badge {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+}
+
+.gallery__thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.gallery__thumb {
+    width: calc(20% - 8px);
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.gallery__thumb:hover,
+.gallery__thumb.active {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(247,198,0,0.2);
+}
+
+.gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.gallery__thumb:hover img { transform: scale(1.08); }
+
+/* ===== PRODUCT INFO ===== */
+.product__info {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 36px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+.product__info::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--yellow-dark));
+}
+
+/* Brand Tag */
+.product__brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--dark);
+    color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+}
+.product__brand-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--yellow);
+    border-radius: 50%;
+}
+
+/* Title */
+.product__info--title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+/* Short Description */
+.product__info--desc {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0 0 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Divider label */
+.info__section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* Spec Pills */
+.product__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.spec__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.spec__pill svg {
+    width: 13px; height: 13px;
+    color: var(--yellow-dark);
+    flex-shrink: 0;
+}
+
+/* Enquire Button */
+.enquire__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 10px;
+    transition: var(--transition);
+    width: 100%;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+}
+.enquire__btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    transition: var(--transition);
+}
+.enquire__btn:hover {
+    background: var(--dark);
+    color: var(--yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.enquire__btn svg { width: 18px; height: 18px; }
+
+/* ===== DUAL WHATSAPP BUTTONS ===== */
+.whatsapp__duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+@media (max-width: 520px) {
+    .whatsapp__duo { grid-template-columns: 1fr; }
+}
+
+.whatsapp__btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+.whatsapp__btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: var(--transition);
+}
+.whatsapp__btn:hover {
+    transform: translateY(-2px);
+    color: #fff;
+}
+.whatsapp__btn svg {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+}
+
+/* Oman variant */
+.whatsapp__btn--oman {
+    background: #1da851;
+    border-color: #1da851;
+}
+.whatsapp__btn--oman:hover {
+    background: #178a43;
+    border-color: #178a43;
+    box-shadow: 0 8px 24px rgba(29,168,81,0.35);
+}
+
+/* UAE variant */
+.whatsapp__btn--uae {
+    background: #128c3e;
+    border-color: #128c3e;
+}
+.whatsapp__btn--uae:hover {
+    background: #0e7233;
+    border-color: #0e7233;
+    box-shadow: 0 8px 24px rgba(18,140,62,0.35);
+}
+
+/* Flag badges on buttons */
+.whatsapp__btn--oman::after {
+    content: '🇴🇲';
+    position: absolute;
+    top: 7px; right: 9px;
+    font-size: 13px;
+    line-height: 1;
+}
+.whatsapp__btn--uae::after {
+    content: '🇦🇪';
+    position: absolute;
+    top: 7px; right: 9px;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.whatsapp__btn--text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    padding-right: 20px;
+}
+.whatsapp__btn--label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.whatsapp__btn--sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+/* Trust Strip */
+.trust__strip {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.trust__item {
+    flex: 1;
+    text-align: center;
+    background: var(--light-gray);
+    border-radius: 8px;
+    padding: 12px 8px;
+    border: 1px solid var(--border);
+}
+
+.trust__item svg {
+    width: 22px; height: 22px;
+    color: var(--yellow-dark);
+    margin-bottom: 6px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.trust__item span {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: block;
+    line-height: 1.3;
+}
+
+/* Share Row */
+.share__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.share__label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.share__icons {
+    display: flex;
+    gap: 8px;
+}
+
+.share__icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: var(--transition);
+    text-decoration: none;
+}
+.share__icon:hover {
+    background: var(--dark);
+    color: var(--yellow);
+    border-color: var(--dark);
+    transform: translateY(-2px);
+}
+.share__icon svg { width: 15px; height: 15px; }
+
+/* ===== TABS SECTION ===== */
+.tabs__section {
+    background: var(--white);
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+}
+
+.tabs__nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+}
+
+.tab__btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 14px 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: var(--transition);
+}
+.tab__btn:hover { color: var(--dark); }
+.tab__btn.active {
+    color: var(--dark);
+    border-bottom-color: var(--yellow);
+}
+
+.tab__panel { display: none; }
+.tab__panel.active { display: block; }
+
+/* Description Panel */
+.desc__intro {
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+/* Stat Cards */
+.stat__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+@media (max-width: 768px) { .stat__grid { grid-template-columns: repeat(2, 1fr); } }
+
+.stat__card {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+.stat__card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.stat__card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+.stat__card:hover::before { transform: scaleX(1); }
+
+.stat__value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.stat__value span { font-size: 22px; color: var(--yellow-dark); }
+.stat__label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Info Banner */
+.info__banner {
+    background: var(--dark);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+}
+.info__banner::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(247,198,0,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.info__banner--icon {
+    width: 56px; height: 56px;
+    background: rgba(247,198,0,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.info__banner--icon svg { width: 28px; height: 28px; color: var(--yellow); }
+.info__banner--text p {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin: 0;
+}
+.info__banner--text strong {
+    color: var(--yellow);
+    font-weight: 600;
+}
+
+/* ===== REVIEWS ===== */
+.reviews__summary {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 32px;
+    background: var(--light-gray);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 36px;
+}
+
+.reviews__big-score {
+    text-align: center;
+    flex-shrink: 0;
+}
+.reviews__big-score .score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1;
+}
+.reviews__big-score .out-of {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+.reviews__stars--row { display: flex; gap: 3px; margin: 6px 0; justify-content: center; }
+.reviews__stars--row svg { width: 14px; height: 14px; color: var(--yellow-dark); }
+
+.reviews__divider { width: 1px; background: var(--border); align-self: stretch; }
+
+.reviews__bars { flex: 1; }
+.bar__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.bar__label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    width: 30px;
+    text-align: right;
+    flex-shrink: 0;
+}
+.bar__track {
+    flex: 1;
+    background: var(--border);
+    border-radius: 3px;
+    height: 6px;
+    overflow: hidden;
+}
+.bar__fill {
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 3px;
+    transition: width 1s ease 0.3s;
+}
+
+/* Review Card */
+.review__card {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+.review__card:hover {
+    border-color: #ddd;
+    box-shadow: var(--shadow-sm);
+}
+
+.review__card--header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.review__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.review__avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+.review__name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+    margin: 0 0 2px;
+}
+.review__stars { display: flex; gap: 2px; }
+.review__stars svg { width: 12px; height: 12px; color: var(--yellow-dark); }
+.review__date {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.review__text {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Verified Badge */
+.review__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #e6f9ee;
+    color: #1a9945;
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+.review__verified svg { width: 11px; height: 11px; }
+
+/* ===== SHIPPING STRIP ===== */
+.shipping__section {
+    background: var(--dark);
+    padding: 0;
+    border-top: 3px solid var(--yellow);
+}
+.shipping__inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+}
+@media (max-width: 768px) { .shipping__inner { grid-template-columns: repeat(2, 1fr); } }
+
+.shipping__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 24px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    transition: var(--transition);
+}
+.shipping__item:last-child { border-right: none; }
+.shipping__item:hover { background: rgba(247,198,0,0.05); }
+
+.shipping__icon--wrap {
+    width: 48px; height: 48px;
+    background: rgba(247,198,0,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.shipping__icon--wrap svg { width: 22px; height: 22px; color: var(--yellow); }
+
+.shipping__text h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0 0 2px;
+}
+.shipping__text p {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin: 0;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.gallery__wrap  { animation: fadeUp 0.5s ease 0.05s both; }
+.product__info  { animation: fadeUp 0.5s ease 0.15s both; }
+.tabs__section  { animation: fadeUp 0.5s ease 0.2s both; }
+
+/* ===== LIGHTBOX OVERLAY ===== */
+.lightbox__overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+.lightbox__overlay.open { display: flex; }
+.lightbox__img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    object-fit: contain;
+}
+.lightbox__close {
+    position: absolute;
+    top: 20px; right: 24px;
+    color: rgba(255,255,255,0.7);
+    font-size: 36px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.lightbox__close:hover { color: var(--yellow); }
+
+</style>
+
+<!-- BREADCRUMB -->
+<section class="breadcrumb__section">
+    <div class="container">
+        <div class="text-center">
+            <h1>{{ product.title }}</h1>
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'products' %}">Products</a>
+            <span>/</span>
+            <span style="color:rgba(255,255,255,0.7);">{{ product.title }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- DETAIL SECTION -->
+<section class="detail__section">
+    <div class="container">
+        <div class="detail__grid">
+
+            <!-- LEFT: GALLERY -->
+            <div class="gallery__wrap">
+                <div class="gallery__main" id="galleryMain" onclick="openLightbox()">
+                    <img id="mainImg"
+                         src="{{ product.image1.url }}"
+                         alt="{{ product.title }}">
+                    <div class="gallery__zoom-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+                        Click to zoom
+                    </div>
+                </div>
+
+                <div class="gallery__thumbs">
+                    {% if product.image1 %}
+                    <div class="gallery__thumb active" onclick="switchImg('{{ product.image1.url }}', this)">
+                        <img src="{{ product.image1.url }}" alt="View 1">
+                    </div>
+                    {% endif %}
+                    {% if product.image2 %}
+                    <div class="gallery__thumb" onclick="switchImg('{{ product.image2.url }}', this)">
+                        <img src="{{ product.image2.url }}" alt="View 2">
+                    </div>
+                    {% endif %}
+                    {% if product.image3 %}
+                    <div class="gallery__thumb" onclick="switchImg('{{ product.image3.url }}', this)">
+                        <img src="{{ product.image3.url }}" alt="View 3">
+                    </div>
+                    {% endif %}
+                    {% if product.image4 %}
+                    <div class="gallery__thumb" onclick="switchImg('{{ product.image4.url }}', this)">
+                        <img src="{{ product.image4.url }}" alt="View 4">
+                    </div>
+                    {% endif %}
+                    {% if product.image5 %}
+                    <div class="gallery__thumb" onclick="switchImg('{{ product.image5.url }}', this)">
+                        <img src="{{ product.image5.url }}" alt="View 5">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- RIGHT: INFO -->
+            <div class="product__info">
+                <div class="product__brand-tag">{{ product.get_brand_display }}</div>
+
+                <h1 class="product__info--title">{{ product.title }}</h1>
+
+                <p class="product__info--desc">{{ product.short_description }}</p>
+
+                <!-- Spec Pills -->
+                <p class="info__section-label">Key Features</p>
+                <div class="product__specs">
+                    <span class="spec__pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                        OEM Specification
+                    </span>
+                    <span class="spec__pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        Quality Verified
+                    </span>
+                    <span class="spec__pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                       Reliable Performance
+                    </span>
+                    <span class="spec__pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Genuine Parts
+                    </span>
+                </div>
+
+                <!-- Trust Strip -->
+                <div class="trust__strip">
+                    <div class="trust__item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                       <span>Quality<br>Assured</span>
+                    </div>
+                    <div class="trust__item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 7.07 19.79 19.79 0 01.21 1.56 2 2 0 012.18.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.39a16 16 0 006 6l1.27-.62a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121 16"/></svg>
+                        <span>7-Day<br>Support</span>
+                    </div>
+                    <div class="trust__item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Verified<br>Supplier</span>
+                    </div>
+                    <div class="trust__item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <span>Quick<br>Response</span>
+                    </div>
+                </div>
+
+                <!-- CTA Enquire Button -->
+                <a href="{% url 'contact' %}" class="enquire__btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    Enquire Now
+                </a>
+
+                <!-- Dual WhatsApp Buttons -->
+                <div class="whatsapp__duo">
+
+                    <!-- Oman -->
+<a href="https://wa.me/96874146046?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20spare%20parts%20for%20{{ product.title|urlencode }}.%20Please%20share%20more%20details."
+   target="_blank"
+   class="whatsapp__btn whatsapp__btn--oman">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+    <div class="whatsapp__btn--text">
+        <span class="whatsapp__btn--label">Oman</span>
+        <span class="whatsapp__btn--sub">Muscat · +968 74146046</span>
+    </div>
+</a>
+
+<!-- UAE -->
+<a href="https://wa.me/971582726046?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20spare%20parts%20for%20{{ product.title|urlencode }}.%20Please%20share%20more%20details."
+   target="_blank"
+   class="whatsapp__btn whatsapp__btn--uae">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+    <div class="whatsapp__btn--text">
+        <span class="whatsapp__btn--label">UAE</span>
+        <span class="whatsapp__btn--sub">Sharjah · +971 5 82726046</span>
+    </div>
+</a>
+
+                </div>
+
+                <!-- Share -->
+                <div class="share__row">
+                    <span class="share__label">Share:</span>
+                    <div class="share__icons">
+                        <a class="share__icon" target="_blank" href="https://www.facebook.com/yellowspareoman" title="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a class="share__icon" target="_blank" href="https://www.instagram.com/yellowspareoman" title="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a class="share__icon" target="_blank" href="https://twitter.com/" title="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                        </a>
+                        <a class="share__icon" target="_blank" href="https://www.youtube.com/" title="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TABS SECTION -->
+<section class="tabs__section">
+    <div class="container">
+
+        <div class="tabs__nav">
+            <button class="tab__btn active" onclick="switchTab('description', this)">Description</button>
+            <button class="tab__btn" onclick="switchTab('reviews', this)">Customer Reviews</button>
+        </div>
+
+        <!-- DESCRIPTION TAB -->
+        <div id="description" class="tab__panel active">
+            <p class="desc__intro">{{ product.description }}</p>
+
+            <div class="stat__grid">
+                <div class="stat__card">
+                    <div class="stat__value">92<span>%</span></div>
+                    <div class="stat__label">Heat Dissipation Efficiency</div>
+                </div>
+                <div class="stat__card">
+                    <div class="stat__value">99<span>%</span></div>
+                    <div class="stat__label">OEM Dimensional Accuracy</div>
+                </div>
+                <div class="stat__card">
+                    <div class="stat__value">95<span>%</span></div>
+                    <div class="stat__label">Surface Finish Quality</div>
+                </div>
+                <div class="stat__card">
+                    <div class="stat__value">97<span>%</span></div>
+                    <div class="stat__label">Customer Satisfaction</div>
+                </div>
+            </div>
+
+            <div class="info__banner">
+                <div class="info__banner--icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="info__banner--text">
+                    <p>Yellow Spare Parts Trading SPC is headquartered in <strong>Muscat, Oman</strong> with a distribution hub in <strong>Sharjah, UAE</strong>, ensuring fast and dependable delivery across the region. Contact us at <strong>parts@yellowspare.com</strong> or call <strong>+968 74146046</strong> (Oman) / <strong>+971 5 82726046</strong> (UAE).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- REVIEWS TAB -->
+        <div id="reviews" class="tab__panel">
+
+            <!-- Rating Summary -->
+            <div class="reviews__summary">
+                <div class="reviews__big-score">
+                    <div class="score">4.9</div>
+                    <div class="reviews__stars--row">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <div class="out-of">Based on 3 reviews</div>
+                </div>
+                <div class="reviews__divider"></div>
+                <div class="reviews__bars">
+                    <div class="bar__row"><span class="bar__label">5★</span><div class="bar__track"><div class="bar__fill" style="width:80%"></div></div></div>
+                    <div class="bar__row"><span class="bar__label">4★</span><div class="bar__track"><div class="bar__fill" style="width:15%"></div></div></div>
+                    <div class="bar__row"><span class="bar__label">3★</span><div class="bar__track"><div class="bar__fill" style="width:5%"></div></div></div>
+                    <div class="bar__row"><span class="bar__label">2★</span><div class="bar__track"><div class="bar__fill" style="width:0%"></div></div></div>
+                    <div class="bar__row"><span class="bar__label">1★</span><div class="bar__track"><div class="bar__fill" style="width:0%"></div></div></div>
+                </div>
+            </div>
+
+            <!-- Review 1 -->
+            <div class="review__card">
+                <span class="review__verified">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                    Verified Purchase
+                </span>
+                <div class="review__card--header">
+                    <div class="review__author">
+                        <img class="review__avatar" src="{% static 'assets/img/other/comment-thumb1.webp' %}" alt="Ahmed Al-Harthi">
+                        <div>
+                            <p class="review__name">Ahmed Al-Harthi</p>
+                            <div class="review__stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="review__date">March 10, 2025</span>
+                </div>
+                <p class="review__text">We run a fleet of 12 Foton Aumark trucks for our logistics business in Muscat. Yellow Spare has been our go-to supplier for brake discs and pads. The parts fit perfectly, delivery is always fast, and the team is very responsive. Highly recommended for fleet operators.</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review__card">
+                <span class="review__verified">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                    Verified Purchase
+                </span>
+                <div class="review__card--header">
+                    <div class="review__author">
+                        <img class="review__avatar" src="{% static 'assets/img/other/comment-thumb2.webp' %}" alt="Khalid Al-Mansouri">
+                        <div>
+                            <p class="review__name">Khalid Al-Mansouri</p>
+                            <div class="review__stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="review__date">January 22, 2025</span>
+                </div>
+                <p class="review__text">Ordered the premium variant for my workshop in Sharjah. Excellent quality, perfect fitment on the Aumark S, and priced competitively. My customers have noticed the improvement in braking smoothness. Will be ordering in bulk next time.</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review__card">
+                <span class="review__verified">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                    Verified Purchase
+                </span>
+                <div class="review__card--header">
+                    <div class="review__author">
+                        <img class="review__avatar" src="{% static 'assets/img/other/comment-thumb3.webp' %}" alt="Mohammed Al-Rashdi">
+                        <div>
+                            <p class="review__name">Mohammed Al-Rashdi</p>
+                            <div class="review__stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="review__date">November 5, 2024</span>
+                </div>
+                <p class="review__text">Great genuine parts at competitive prices. Yellow Spare is the only supplier I trust for my Foton vehicles. The part arrived well-packaged, exactly as described, and the dimensions matched perfectly. Solid supplier for the Middle East market.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SHIPPING STRIP -->
+<section class="shipping__section">
+    <div class="container-fluid px-0">
+        <div class="shipping__inner">
+
+            <div class="shipping__item">
+                <div class="shipping__icon--wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13"/>
+                        <path d="M16 8h4l3 3v5h-7V8z"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                </div>
+                <div class="shipping__text">
+                    <h3>Wide Product Range</h3>
+                    <p>Complete spare parts for all major models</p>
+                </div>
+            </div>
+
+            <div class="shipping__item">
+                <div class="shipping__icon--wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 7.07a19.79 19.79 0 01-2.91-8.6A2 2 0 012.18.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.39a16 16 0 006 6l1.27-.62a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121 16"/>
+                    </svg>
+                </div>
+                <div class="shipping__text">
+                    <h3>Expert Support</h3>
+                    <p>Parts specialists available for assistance</p>
+                </div>
+            </div>
+
+            <div class="shipping__item">
+                <div class="shipping__icon--wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="shipping__text">
+                    <h3>Genuine Parts</h3>
+                    <p>OEM & premium quality guaranteed</p>
+                </div>
+            </div>
+
+            <div class="shipping__item">
+                <div class="shipping__icon--wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <div class="shipping__text">
+                    <h3>Trusted Supplier</h3>
+                    <p>Reliable parts provider you can trust</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox__overlay" id="lightbox">
+    <button class="lightbox__close" onclick="closeLightbox()">&times;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="Product zoom">
+</div>
+
+<script>
+/* ===== GALLERY ===== */
+function switchImg(src, el) {
+    document.getElementById('mainImg').src = src;
+    document.querySelectorAll('.gallery__thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+}
+
+/* ===== LIGHTBOX ===== */
+function openLightbox() {
+    const src = document.getElementById('mainImg').src;
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+});
+
+/* ===== TABS ===== */
+function switchTab(id, btn) {
+    document.querySelectorAll('.tab__panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab__btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+</script>
+
+{% endblock %}

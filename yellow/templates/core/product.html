@@ -1,0 +1,735 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Products | Yellow Spare Parts{% endblock %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+    --yellow: #F7C600;
+    --yellow-dark: #d4a900;
+    --red: #c5161c;
+    --dark: #111111;
+    --dark-2: #1a1a1a;
+    --dark-3: #242424;
+    --mid: #333333;
+    --light-gray: #f4f4f4;
+    --border: #e8e8e8;
+    --text-main: #111;
+    --text-muted: #777;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb__section {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 60%, #1f1a00 100%);
+    padding: 60px 0 44px;
+    position: relative;
+    overflow: hidden;
+}
+
+.breadcrumb__section::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(247,198,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.breadcrumb__section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+
+.breadcrumb__section h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 8vw, 52px);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.breadcrumb__section a {
+    color: var(--yellow);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.breadcrumb__section span {
+    color: rgba(255,255,255,0.5);
+    margin: 0 8px;
+}
+
+/* ===== SHOP SECTION ===== */
+.shop__section {
+    background: var(--light-gray);
+    padding: 40px 0 60px;
+}
+
+/* ===== BRAND SECTION WRAPPER ===== */
+.brand__section {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px 20px 28px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .brand__section {
+        padding: 36px 36px 40px;
+        margin-bottom: 40px;
+    }
+}
+
+.brand__section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--yellow-dark));
+}
+
+/* ===== BRAND HEADER ===== */
+.brand__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+@media (min-width: 480px) {
+    .brand__header {
+        gap: 18px;
+        margin-bottom: 30px;
+        padding-bottom: 24px;
+        flex-wrap: nowrap;
+    }
+}
+
+.brand__logo-wrap {
+    background: var(--dark);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 46px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+    .brand__logo-wrap {
+        padding: 10px 16px;
+        min-width: 90px;
+        height: 52px;
+    }
+}
+
+.brand__logo-wrap img {
+    height: 26px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+@media (min-width: 480px) {
+    .brand__logo-wrap img { height: 30px; }
+}
+
+.brand__header-text { flex: 1; min-width: 0; }
+
+.brand__header-text h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 5vw, 26px);
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 2px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.brand__header-text p {
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+    font-weight: 400;
+}
+
+@media (min-width: 480px) {
+    .brand__header-text p { font-size: 13px; }
+}
+
+.brand__count-badge {
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+    .brand__count-badge {
+        margin-left: auto;
+        font-size: 13px;
+        padding: 5px 14px;
+    }
+}
+
+/* ===== PRODUCT GRID ===== */
+.product__grid {
+    display: grid;
+    gap: 12px;
+    /* Mobile: 2 columns */
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 560px)  { .product__grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+@media (min-width: 768px)  { .product__grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 992px)  { .product__grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+@media (min-width: 1200px) { .product__grid { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
+
+/* ===== PRODUCT CARD ===== */
+.product__card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    cursor: pointer;
+    animation: cardIn 0.4s ease both;
+}
+
+.product__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--yellow);
+}
+
+@media (min-width: 768px) {
+    .product__card:hover { transform: translateY(-6px); }
+}
+
+/* ===== IMAGE WRAP ===== */
+.product__img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: var(--light-gray);
+    width: 100%;
+    /* Responsive height via aspect-ratio on mobile, fixed on desktop */
+    aspect-ratio: 4 / 3;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .product__img-wrap {
+        aspect-ratio: unset;
+        height: 200px;
+    }
+}
+
+@media (min-width: 992px) {
+    .product__img-wrap { height: 210px; }
+}
+
+@media (min-width: 1200px) {
+    .product__img-wrap { height: 220px; }
+}
+
+/* The anchor fills the entire wrap */
+.product__img-wrap > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    line-height: 0;
+}
+
+/* Image fills the anchor perfectly */
+.product__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.product__card:hover .product__img-wrap img {
+    transform: scale(1.07);
+}
+
+/* OVERLAY on hover — hidden on mobile touch */
+.product__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .product__overlay { pointer-events: auto; }
+    .product__card:hover .product__overlay { opacity: 1; }
+}
+
+.overlay__btn {
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transform: translateY(10px);
+    transition: var(--transition);
+}
+
+.product__card:hover .overlay__btn {
+    transform: translateY(0);
+}
+
+.overlay__btn:hover {
+    background: var(--white);
+    color: var(--dark);
+}
+
+/* NEW BADGE */
+.product__badge {
+    position: absolute;
+    top: 8px; left: 8px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+@media (min-width: 480px) {
+    .product__badge { top: 10px; left: 10px; font-size: 11px; padding: 3px 8px; }
+}
+
+/* CARD CONTENT */
+.product__card--content {
+    padding: 10px 10px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 480px) {
+    .product__card--content { padding: 12px 12px 14px; gap: 10px; }
+}
+
+@media (min-width: 768px) {
+    .product__card--content { padding: 14px 14px 16px; }
+}
+
+.product__title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.4;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (min-width: 480px) { .product__title { font-size: 12px; } }
+@media (min-width: 768px) { .product__title { font-size: 13px; } }
+
+.product__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: auto;
+}
+
+.product__btn {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+@media (min-width: 480px) { .product__btn { font-size: 12px; padding: 7px 12px; } }
+@media (min-width: 768px) { .product__btn { padding: 7px 14px; gap: 5px; } }
+
+.product__btn:hover {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+.product__btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 768px) { .product__btn svg { width: 13px; height: 13px; } }
+
+/* ===== EMPTY STATE ===== */
+.empty__state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+}
+
+.empty__state svg {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 12px;
+    opacity: 0.3;
+    display: block;
+}
+
+/* ===== ANIMATIONS ===== */
+.brand__section {
+    animation: fadeUp 0.5s ease both;
+}
+.brand__section:nth-child(1) { animation-delay: 0.05s; }
+.brand__section:nth-child(2) { animation-delay: 0.1s; }
+.brand__section:nth-child(3) { animation-delay: 0.15s; }
+.brand__section:nth-child(4) { animation-delay: 0.2s; }
+.brand__section:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ===== CONTAINER PADDING MOBILE ===== */
+@media (max-width: 575px) {
+    .container { padding-left: 14px; padding-right: 14px; }
+    .shop__section { padding: 24px 0 40px; }
+    .breadcrumb__section { padding: 44px 0 32px; }
+}
+
+</style>
+
+<!-- ===== BREADCRUMB ===== -->
+<section class="breadcrumb__section breadcrumb__bg">
+    <div class="container">
+        <div class="text-center">
+            <section id="products">
+    <h1>PRODUCTS</h1>
+    <!-- foton products -->
+</section>
+            <a href="{% url 'home' %}">Home</a>
+            <span style="color:#fff;">/</span>
+            <span style="color:#fff;">Products</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SHOP SECTION ===== -->
+<div class="shop__section">
+    <div class="container">
+
+        <!-- ======= FOTON ======= -->
+        <div class="brand__section">
+            <div class="brand__header">
+                <div class="brand__logo-wrap">
+                    <img src="{% static 'assets/img/brand/foton-removebg-preview.png' %}" alt="Foton">
+                </div>
+                <div class="brand__header-text">
+                    <section id="foton">
+    <h2>FOTON Products</h2>
+    <!-- foton products -->
+</section>
+                    <p>Genuine & Compatible Parts</p>
+                </div>
+                <span class="brand__count-badge">{{ foton_products|length }} Items</span>
+            </div>
+            <div class="product__grid">
+                {% for product in foton_products %}
+                <article class="product__card">
+                    <div class="product__img-wrap">
+                        <a href="{% url 'product_details' product.slug %}">
+                            <img src="{{ product.image1.url }}" alt="{{ product.title }}" loading="lazy">
+                        </a>
+                        <div class="product__overlay">
+                            <a class="overlay__btn" href="{% url 'product_details' product.slug %}">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product__card--content">
+                        <h3 class="product__title">{{ product.title }}</h3>
+                        <div class="product__footer">
+                            <a class="product__btn" href="{% url 'product_details' product.slug %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty__state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    No Foton products available at the moment.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ======= MAXUS ======= -->
+        <div class="brand__section">
+            <div class="brand__header">
+                <div class="brand__logo-wrap">
+                    <img src="{% static 'assets/img/brand/maxus-removebg-preview.png' %}" alt="Maxus">
+                </div>
+                <div class="brand__header-text">
+                    <section id="maxus">
+    <h2>MAXUS Products</h2>
+    <!-- maxus products -->
+</section>
+                    <p>Genuine & Compatible Parts</p>
+                </div>
+                <span class="brand__count-badge">{{ maxus_products|length }} Items</span>
+            </div>
+            <div class="product__grid">
+                {% for product in maxus_products %}
+                <article class="product__card">
+                    <div class="product__img-wrap">
+                        <a href="{% url 'product_details' product.slug %}">
+                            <img src="{{ product.image1.url }}" alt="{{ product.title }}" loading="lazy">
+                        </a>
+                        <div class="product__overlay">
+                            <a class="overlay__btn" href="{% url 'product_details' product.slug %}">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product__card--content">
+                        <h3 class="product__title">{{ product.title }}</h3>
+                        <div class="product__footer">
+                            <a class="product__btn" href="{% url 'product_details' product.slug %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty__state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    No Maxus products available at the moment.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ======= JETOUR ======= -->
+        <div class="brand__section">
+            <div class="brand__header">
+                <div class="brand__logo-wrap">
+                    <img src="{% static 'assets/img/brand/Jetour_Logo.png' %}" alt="Jetour">
+                </div>
+                <div class="brand__header-text">
+                    <section id="jetour">
+    <h2>JETOUR Products</h2>
+</section>
+                    <p>Genuine & Compatible Parts</p>
+                </div>
+                <span class="brand__count-badge">{{ jetour_products|length }} Items</span>
+            </div>
+            <div class="product__grid">
+                {% for product in jetour_products %}
+                <article class="product__card">
+                    <div class="product__img-wrap">
+                        <a href="{% url 'product_details' product.slug %}">
+                            <img src="{{ product.image1.url }}" alt="{{ product.title }}" loading="lazy">
+                        </a>
+                        <div class="product__overlay">
+                            <a class="overlay__btn" href="{% url 'product_details' product.slug %}">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product__card--content">
+                        <h3 class="product__title">{{ product.title }}</h3>
+                        <div class="product__footer">
+                            <a class="product__btn" href="{% url 'product_details' product.slug %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty__state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    No Jetour products available at the moment.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ======= CHANGAN ======= -->
+        <div class="brand__section">
+            <div class="brand__header">
+                <div class="brand__logo-wrap">
+                    <img src="{% static 'assets/img/brand/changan1-removebg-preview.png' %}" alt="Changan">
+                </div>
+                <div class="brand__header-text">
+                    <section id="changan">
+    <h2>CHANGAN Products</h2>
+</section>
+                    <p>Genuine & Compatible Parts</p>
+                </div>
+                <span class="brand__count-badge">{{ changan_products|length }} Items</span>
+            </div>
+            <div class="product__grid">
+                {% for product in changan_products %}
+                <article class="product__card">
+                    <div class="product__img-wrap">
+                        <a href="{% url 'product_details' product.slug %}">
+                            <img src="{{ product.image1.url }}" alt="{{ product.title }}" loading="lazy">
+                        </a>
+                        <div class="product__overlay">
+                            <a class="overlay__btn" href="{% url 'product_details' product.slug %}">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product__card--content">
+                        <h3 class="product__title">{{ product.title }}</h3>
+                        <div class="product__footer">
+                            <a class="product__btn" href="{% url 'product_details' product.slug %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty__state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    No Changan products available at the moment.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ======= SPARE PARTS ======= -->
+        <div class="brand__section">
+            <div class="brand__header">
+                <div class="brand__logo-wrap">
+                    <img src="{% static 'assets/img/brand/WhatsApp_Image_2026-04-01_at_3.30.02_PM-removebg-preview.png' %}" alt="Spare Parts">
+                </div>
+                <div class="brand__header-text">
+                   <section id="sparey">
+    <h2>Spare Y Products</h2>
+</section>
+                    <p>Universal & OEM Components</p>
+                </div>
+                <span class="brand__count-badge">{{ spare_products|length }} Items</span>
+            </div>
+            <div class="product__grid">
+                {% for product in spare_products %}
+                <article class="product__card">
+                    <div class="product__img-wrap">
+                        <a href="{% url 'product_details' product.slug %}">
+                            <img src="{{ product.image1.url }}" alt="{{ product.title }}" loading="lazy">
+                        </a>
+                        <div class="product__overlay">
+                            <a class="overlay__btn" href="{% url 'product_details' product.slug %}">Quick View</a>
+                        </div>
+                    </div>
+                    <div class="product__card--content">
+                        <h3 class="product__title">{{ product.title }}</h3>
+                        <div class="product__footer">
+                            <a class="product__btn" href="{% url 'product_details' product.slug %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty__state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+                        <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+                    </svg>
+                    No spare products available at the moment.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

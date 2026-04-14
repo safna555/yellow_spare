@@ -1,0 +1,985 @@
+{% extends "core/base.html" %}
+
+{% load static %}
+
+{% block title %}Yellow Spare Parts Trading | Trusted Automotive Spare Parts Supplier{% endblock %}
+
+{% block content %}
+
+<style>
+/* =============================================
+   GLOBAL ENHANCEMENTS
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+:root {
+    --yellow: #F7C600;
+    --red: #ed1d24;
+    --dark: #111111;
+    --grey-bg: #f4f4f4;
+    --white: #ffffff;
+    --shadow-gold: 0 8px 32px rgba(247, 198, 0, 0.18);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.10);
+    --radius: 16px;
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============================================
+   BREADCRUMB SECTION
+   ============================================= */
+.breadcrumb__section.breadcrumb__bg {
+    background: linear-gradient(120deg, #111 60%, #1a1400 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 0 50px;
+}
+
+.breadcrumb__section.breadcrumb__bg::before {
+    content: "";
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(247,198,0,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.breadcrumb__section.breadcrumb__bg::after {
+    content: "";
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(237,29,36,0.13) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.breadcrumb__content--menu__items a,
+.breadcrumb__content--menu__items span {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.7);
+    transition: color var(--transition);
+}
+
+.breadcrumb__content--menu__items a:hover {
+    color: var(--yellow);
+}
+
+.breadcrumb__content--menu__items span {
+    color: var(--yellow);
+}
+
+/* =============================================
+   ABOUT SECTION
+   ============================================= */
+.about__section.section--padding {
+    background: var(--white);
+    padding: 80px 0 60px;
+    position: relative;
+}
+
+.about__section.section--padding::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--yellow) 0%, var(--red) 100%);
+}
+
+/* About image panel */
+.about__thumb {
+    gap: 18px;
+    align-items: stretch;
+}
+
+.about__thumb--items {
+    flex: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.about__thumb--items:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.16);
+}
+
+.about__thumb--img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition);
+}
+
+.about__thumb--items:hover .about__thumb--img {
+    transform: scale(1.05);
+}
+
+/* About content */
+.about__content {
+    padding-left: 10px;
+}
+
+.about__content--subtitle.text__secondary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    display: inline-block;
+    background: rgba(247, 198, 0, 0.10);
+    border: 1px solid rgba(247,198,0,0.3);
+    border-radius: 4px;
+    padding: 4px 14px;
+    margin-bottom: 22px;
+}
+
+.about__content--desc {
+    font-family: 'Barlow', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #444;
+}
+
+.about__author {
+    margin-top: 28px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--yellow);
+    background: linear-gradient(90deg, rgba(247,198,0,0.07) 0%, transparent 100%);
+    border-radius: 0 12px 12px 0;
+}
+
+.about__author--name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+}
+
+.about__author--rank {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: #888;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* =============================================
+   CORE VALUES SECTION
+   ============================================= */
+.team__section.section--padding {
+    background: linear-gradient(160deg, #fafafa 0%, #f0f0f0 100%);
+    padding: 80px 0;
+    position: relative;
+}
+
+.team__section.section--padding::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F7C600' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+.section__heading.style2 .section__heading--maintitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--dark);
+    position: relative;
+    display: inline-block;
+}
+
+.section__heading.style2 .section__heading--maintitle::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+    border-radius: 2px;
+    margin: 10px auto 0;
+}
+
+/* Value cards */
+.team__items {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 0 0 28px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    border: 1px solid rgba(247,198,0,0.08);
+    position: relative;
+}
+
+.team__items::before {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.team__items:hover::before {
+    transform: scaleX(1);
+}
+
+.team__items:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+}
+
+.team__thumb {
+    overflow: hidden;
+    border-radius: var(--radius) var(--radius) 0 0;
+    position: relative;
+}
+
+.team__thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.25) 100%);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.team__items:hover .team__thumb::after {
+    opacity: 1;
+}
+
+.team__thumb--img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    display: block;
+}
+
+.team__items:hover .team__thumb--img {
+    transform: scale(1.07);
+}
+
+.team__content {
+    padding: 18px 16px 0;
+}
+
+.team__content--title {
+    margin-bottom: 2px;
+}
+
+.team__content--subtitle {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #aaa;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.team__content p {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #666;
+}
+
+/* =============================================
+   TESTIMONIAL SECTION
+   ============================================= */
+.testimonial__section.testimonial__bg {
+    background: linear-gradient(135deg, #111 0%, #1c1400 100%);
+    padding: 70px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial__section.testimonial__bg::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(247,198,0,0.12) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.testimonial__section.testimonial__bg::after {
+    content: "";
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(237,29,36,0.10) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.testimonial__section .section__heading--maintitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.03em;
+}
+
+.testimonial__section .section__heading--maintitle::after {
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+}
+
+.testimonial__items--thumbnail {
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(247,198,0,0.5);
+    box-shadow: 0 0 0 6px rgba(247,198,0,0.1);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.swiper-slide-active .testimonial__items--thumbnail,
+.swiper-slide-thumb-active .testimonial__items--thumbnail {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 8px rgba(247,198,0,0.18);
+}
+
+.testimonial__items--thumbnail__img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+}
+
+.testimonial__items--content {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+}
+
+.testimonial__items--content::before {
+    content: '\201C';
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 100px;
+    font-weight: 800;
+    color: var(--yellow);
+    opacity: 0.15;
+    position: absolute;
+    top: -10px; left: 18px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.testimonial__items--desc {
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+    margin-bottom: 16px;
+}
+
+.testimonial__rating .rating__icon {
+    color: var(--yellow);
+    font-size: 18px;
+    filter: drop-shadow(0 0 4px rgba(247,198,0,0.5));
+}
+
+.testimonial__items--subtitle {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    display: block;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+/* =============================================
+   BRAND / CATEGORIES SECTION
+   ============================================= */
+.categories__section {
+    padding: 70px 0;
+    background: #f5f5f5;
+    position: relative;
+}
+
+.categories__section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), var(--red), transparent);
+}
+
+.brand__title {
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    color: var(--dark);
+}
+
+.brand__title span {
+    color: var(--yellow);
+}
+
+.brand__subtitle {
+    text-align: center;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 40px;
+    letter-spacing: 0.04em;
+}
+
+/* Brand cards */
+.categories__card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    transition: transform var(--transition), box-shadow var(--transition);
+    border: 1.5px solid rgba(247,198,0,0.10);
+    box-shadow: var(--shadow-card);
+}
+
+.categories__card img {
+    max-width: 80%;
+    max-height: 110px;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), filter var(--transition);
+    filter: grayscale(20%);
+}
+
+.categories__card:hover img {
+    transform: scale(1.12);
+    filter: grayscale(0%);
+}
+
+.categories__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(247,198,0,0.07) 0%, rgba(237,29,36,0.05) 100%);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.categories__card:hover::after {
+    opacity: 1;
+}
+
+.categories__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(247,198,0,0.22), 0 2px 8px rgba(0,0,0,0.08);
+    border-color: rgba(247,198,0,0.35);
+}
+
+.brand__desc {
+    text-align: center;
+    max-width: 850px;
+    margin: 40px auto 0;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.brand__desc strong {
+    color: var(--red);
+}
+
+/* =============================================
+   SHIPPING SECTION
+   ============================================= */
+.shipping__section.section--padding {
+    background: var(--white);
+    padding: 60px 0 70px;
+    position: relative;
+}
+
+.shipping__section.section--padding::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), var(--red), transparent);
+}
+
+.shipping__inner.style2 {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(247,198,0,0.12);
+    flex-wrap: wrap;
+}
+
+.shipping__items.style2 {
+    flex: 1 1 220px;
+    padding: 32px 28px;
+    background: var(--white);
+    gap: 18px;
+    border-right: 1px solid rgba(247,198,0,0.10);
+    transition: background var(--transition), box-shadow var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.shipping__items.style2::before {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+
+.shipping__items.style2:hover::before {
+    transform: scaleX(1);
+}
+
+.shipping__items.style2:last-child {
+    border-right: none;
+}
+
+.shipping__items.style2:hover {
+    background: linear-gradient(135deg, rgba(247,198,0,0.05) 0%, rgba(237,29,36,0.03) 100%);
+    box-shadow: inset 0 0 0 1px rgba(247,198,0,0.18);
+}
+
+.shipping__icon img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.shipping__items.style2:hover .shipping__icon img {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.shipping__content--title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+}
+
+.shipping__content--desc {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+}
+
+/* =============================================
+   ANIMATION: fade-up on scroll
+   ============================================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.about__content,
+.about__thumb,
+.team__items,
+.shipping__items,
+.testimonial__items--content {
+    animation: fadeUp 0.6s ease both;
+}
+
+.team__items:nth-child(1) { animation-delay: 0.05s; }
+.team__items:nth-child(2) { animation-delay: 0.15s; }
+.team__items:nth-child(3) { animation-delay: 0.25s; }
+.team__items:nth-child(4) { animation-delay: 0.35s; }
+
+.shipping__items:nth-child(1) { animation-delay: 0.05s; }
+.shipping__items:nth-child(2) { animation-delay: 0.12s; }
+.shipping__items:nth-child(3) { animation-delay: 0.19s; }
+.shipping__items:nth-child(4) { animation-delay: 0.26s; }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .shipping__inner.style2 { flex-direction: column; }
+    .shipping__items.style2 { border-right: none; border-bottom: 1px solid rgba(247,198,0,0.10); }
+    .shipping__items.style2:last-child { border-bottom: none; }
+    .about__thumb { flex-direction: column; }
+    .team__thumb--img { height: 140px; }
+}
+
+@media (max-width: 768px) {
+    .about__thumb.d-flex {
+        flex-direction: row !important;
+        gap: 10px;
+    }
+
+    .about__thumb--items {
+        flex: 1 1 50%;
+        min-width: 0;
+    }
+
+    .about__thumb--img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+    }
+}
+</style>
+
+    <main class="main__content_wrapper">
+
+        <!-- Start breadcrumb section -->
+        <section class="breadcrumb__section breadcrumb__bg">
+            <div class="container">
+                <div class="row row-cols-1">
+                    <div class="col">
+                        <div class="breadcrumb__content text-center">
+                            <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                                <li class="breadcrumb__content--menu__items"><a href="{% url 'home' %}">Home</a></li>
+                                <li class="breadcrumb__content--menu__items"><span>About Us</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End breadcrumb section -->
+
+        <!-- Start about section -->
+        <section class="about__section section--padding mb-95">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="about__thumb d-flex">
+
+                    <!-- Image 1 -->
+                    <div class="about__thumb--items">
+                        <img class="about__thumb--img border-radius-5"
+                             src="{% static 'assets/img/other/other1.png' %}"
+                             alt="about-thumb">
+                    </div>
+
+                    <!-- Image 2 -->
+                    <div class="about__thumb--items position__relative">
+                        <img class="about__thumb--img border-radius-5"
+                             src="{% static 'assets/img/other/other2.png' %}"
+                             alt="about-thumb">
+                    </div>
+
+                </div>
+            </div>
+                    <div class="col-lg-6">
+    <div class="about__content">
+
+        <span class="about__content--subtitle text__secondary mb-20">
+            Who We Are
+        </span>
+
+        <p class="about__content--desc mb-20">
+            Yellow Spare Parts Trading is a trusted supplier of high-quality automotive spare parts,
+            specializing in brands like Foton, Maxus, Jetour, and Changan. Based in Oman, we serve customers
+            across the Middle East and Africa.
+        </p>
+
+        <p class="about__content--desc mb-25">
+            We provide genuine and premium aftermarket parts with reliable service and competitive pricing — helping businesses and vehicle owners maintain performance with confidence.
+        </p>
+
+        <div class="about__author position__relative">
+            <h3 class="about__author--name h5">
+                Yellow Spare Parts Trading
+            </h3>
+            <span class="about__author--rank">
+                Muscat, Oman &amp; Sharjah, UAE
+            </span>
+        </div>
+
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End about section -->
+
+        <!-- Start core values section -->
+        <section class="team__section section--padding">
+            <div class="container">
+                <div class="section__heading style2 text-center mb-40">
+                    <h1 class="section__heading--maintitle">Our Core Values</h1>
+                </div>
+                <div class="team__container">
+                    <div class="row mb--n30">
+                        <div class="col-lg-3 col-md-4 col-sm-6 col-6 custom-col mb-30">
+                            <div class="team__items text-center">
+                                <div class="team__thumb">
+                                    <img class="team__thumb--img" src="{% static 'assets/img/other/quality.webp' %}" alt="Quality">
+                                </div>
+                                <div class="team__content">
+                                   <h3 class="team__content--title"><span style="color: #F7C600; font-size: 22px; font-weight: 700;">Quality</span></h3>
+                                    <span class="team__content--subtitle">Our Standard</span>
+                                    <p class="mt-10">We are committed to supplying reliable spare parts that meet high standards of durability and performance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 col-6 custom-col mb-30">
+                            <div class="team__items text-center">
+                                <div class="team__thumb">
+                                    <img class="team__thumb--img" src="{% static 'assets/img/other/intergrity.webp' %}" alt="Integrity">
+                                </div>
+                                <div class="team__content">
+                                    <h3 class="team__content--title"><span style="color: #F7C600; font-size: 22px; font-weight: 700;">Integrity</span></h3>
+                                    <span class="team__content--subtitle">Our Promise</span>
+                                    <p class="mt-10">We conduct our business with honesty, transparency, and fairness to build long-term trust with our customers and partners.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 col-6 custom-col mb-30">
+                            <div class="team__items text-center">
+                                <div class="team__thumb">
+                                    <img class="team__thumb--img" src="{% static 'assets/img/other/realibility.webp' %}" alt="Reliability">
+                                </div>
+                                <div class="team__content">
+                                    <h3 class="team__content--title"><span style="color: #F7C600; font-size: 22px; font-weight: 700;">Reliability</span></h3>
+                                    <span class="team__content--subtitle">Our Commitment</span>
+                                    <p class="mt-10">We ensure consistent product availability and dependable service for every customer.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 col-6 custom-col mb-30">
+                            <div class="team__items text-center">
+                                <div class="team__thumb">
+                                    <img class="team__thumb--img" src="{% static 'assets/img/other/customer focus.webp' %}" alt="Customer Focus">
+                                </div>
+                                <div class="team__content">
+                                    <h3 class="team__content--title"><span style="color: #F7C600; font-size: 22px; font-weight: 700;">Customer Focus</span></h3>
+                                    <span class="team__content--subtitle">Our Priority</span>
+                                    <p class="mt-10">Our customers are our priority, and we strive to provide solutions that support their business and vehicle needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End core values section -->
+
+       <!-- Start testimonial section -->
+<section class="testimonial__section testimonial__bg section--padding pt-0">
+    <div class="container">
+        <div class="section__heading style2 text-center mb-40">
+            <h2 class="section__heading--maintitle">What People Are Saying</h2>
+        </div>
+
+        <div class="testimonial__section--inner">
+
+            <!-- Thumbnails -->
+            <div class="testimonial__active--one swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial__items--thumbnail">
+                            <img class="testimonial__items--thumbnail__img" src="{% static 'assets/img/other/testimonial-thumb1.webp' %}" alt="testimonial-img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial__items--thumbnail">
+                            <img class="testimonial__items--thumbnail__img" src="{% static 'assets/img/other/testimonial-thumb2.webp' %}" alt="testimonial-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="testimonial__active--two swiper">
+                <div class="swiper-wrapper">
+
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial__items--content">
+                            <p class="testimonial__items--desc">
+                                "Excellent quality spare parts and fast service. Highly reliable.."
+                            </p>
+                            <ul class="rating testimonial__rating d-flex justify-content-center">
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                            </ul>
+                            <span class="testimonial__items--subtitle">Aisha Rahman — Oman</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial__items--content">
+                            <p class="testimonial__items--desc">
+                                "Best place for genuine auto parts. Great support and quick response."
+                            </p>
+                            <ul class="rating testimonial__rating d-flex justify-content-center">
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                                <li class="rating__list"><span class="rating__icon">★</span></li>
+                            </ul>
+                            <span class="testimonial__items--subtitle">Fatima Al Nuaimi — UAE</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- End testimonial section -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<!-- Start Brand Section -->
+<section class="categories__section">
+    <div class="container">
+
+        <!-- Brand Slider -->
+        <div class="swiper myCategorySwiper">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/Jetour_Logo.png' %}" alt="">
+                    </a>
+                </div>
+
+
+           <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/WhatsApp_Image_2026-04-01_at_3.30.02_PM-removebg-preview.png' %}" alt="">
+                    </a>
+                </div>
+
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/changn - Copy.png' %}" alt="">
+                    </a>
+                </div>
+
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/foton-removebg-preview.png' %}" alt="">
+                    </a>
+                </div>
+
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/maxus-removebg-preview.png' %}" alt="">
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- End Section -->
+
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+var swiper = new Swiper(".myCategorySwiper", {
+    slidesPerView: 5,
+    spaceBetween: 20,
+    loop: true,
+    speed: 1000,
+    autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+    },
+    breakpoints: {
+        0: { slidesPerView: 2 },
+        576: { slidesPerView: 3 },
+        768: { slidesPerView: 4 },
+        992: { slidesPerView: 5 }
+    }
+});
+</script>
+
+        <!-- Start shipping section -->
+        <section class="shipping__section section--padding">
+            <div class="container">
+                <div class="shipping__inner mb-0 style2 d-flex">
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping1.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Instant Assistancey</h2>
+                            <p class="shipping__content--desc">High-Quality Products & Service</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping2.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Support 24/7</h2>
+                            <p class="shipping__content--desc">Contact us 24 hours a day</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping3.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Genuine Parts</h2>
+                            <p class="shipping__content--desc">Certified quality you can trust</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping4.webp' %}" alt="icon-img">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Secure Payment</h2>
+                            <p class="shipping__content--desc">We ensure secure payment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End shipping section -->
+    </main>
+
+{% endblock %}

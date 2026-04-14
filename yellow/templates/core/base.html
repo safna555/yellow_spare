@@ -1,0 +1,270 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+<title>Yellow Spare | Auto Parts & Accessories for Reliable Performance</title>
+<meta name="description" content="Shop high-quality auto spare parts and accessories including engine parts, brake systems, filters, and more. Reliable, durable, and designed for top vehicle performance.">
+<meta name="keywords" content="auto spare parts, car accessories, engine parts, brake discs, oil filters, automotive parts, vehicle maintenance, quality spare parts">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Font (Add in <head>) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/img/logo/WhatsApp_Image_2026-03-27_at_5.21.50_PM-removebg-preview.png' %}">
+
+  <!-- ======= All CSS Plugins here ======== -->
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/swiper-bundle.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/plugins/glightbox.min.css' %}">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Open+Sans&family=Rubik&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
+
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+  <!-- ── WhatsApp Floating Widget CSS ───────────────────────────────── -->
+  <style>
+    /* Wrapper */
+    .wa-wrapper {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    /* Country toggle pill */
+    .wa-toggle {
+      display: flex;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 50px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.22),
+        0 2px 8px rgba(37, 211, 102, 0.12);
+      animation: wa-slideUp 0.5s cubic-bezier(.34, 1.56, .64, 1) both;
+    }
+
+    .wa-toggle-btn {
+      border: none;
+      padding: 7px 15px;
+      font-size: 12.5px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      background: transparent;
+      color: #444;
+      transition: all 0.28s cubic-bezier(.34, 1.56, .64, 1);
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .wa-toggle-btn.active {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+      transform: scale(1.06);
+    }
+
+    .wa-toggle-btn:not(.active):hover {
+      background: rgba(37, 211, 102, 0.1);
+      color: #128C7E;
+    }
+
+    /* Main WhatsApp button */
+    .wa-button {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #25D366, #20ba59);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow:
+        0 8px 30px rgba(37, 211, 102, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.22s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.22s ease;
+      position: relative;
+      animation: wa-slideUp 0.45s cubic-bezier(.34, 1.56, .64, 1) 0.08s both;
+    }
+
+    .wa-button:hover {
+      transform: scale(1.13) rotate(6deg);
+      box-shadow:
+        0 14px 40px rgba(37, 211, 102, 0.55),
+        0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .wa-button:active {
+      transform: scale(0.93) rotate(0deg);
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+    }
+
+    .wa-button svg {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Ripple rings */
+    .wa-button::before,
+    .wa-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #25D366;
+      z-index: 1;
+      animation: wa-ripple 2.2s ease-out infinite;
+    }
+
+    .wa-button::after {
+      animation-delay: 1.1s;
+    }
+
+    /* Hover label badge */
+    .wa-label {
+      position: absolute;
+      right: 72px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 20px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .wa-button:hover .wa-label {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Animations — prefixed to avoid conflicts */
+    @keyframes wa-ripple {
+      0%   { transform: scale(1);   opacity: 0.5; }
+      60%  { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    @keyframes wa-slideUp {
+      from { opacity: 0; transform: translateY(24px) scale(0.9); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+  </style>
+  <!-- ── End WhatsApp CSS ───────────────────────────────────────────── -->
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+{% include "partials/nav.html" %}
+
+<!-- Main Content -->
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- Footer -->
+{% include "partials/footer.html" %}
+
+<!-- Scroll top -->
+<button id="scroll__top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="48"
+              d="M112 244l144-144 144 144M256 120v292"/>
+    </svg>
+</button>
+
+<!-- ── WhatsApp Floating Widget ───────────────────────────────────── -->
+<div class="wa-wrapper">
+
+  <!-- UAE / Oman Toggle -->
+  <div class="wa-toggle">
+    <button class="wa-toggle-btn active" onclick="setCountry('uae', this)">🇦🇪 UAE</button>
+    <button class="wa-toggle-btn"        onclick="setCountry('oman', this)">🇴🇲 Oman</button>
+  </div>
+
+  <!-- WhatsApp Button -->
+  <a id="waBtn" href="#" target="_blank" rel="noopener" class="wa-button">
+    <!-- Official WhatsApp SVG Logo -->
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M24 4C12.954 4 4 12.954 4 24c0 3.69 1.006 7.147 2.757 10.104L4 44l10.145-2.73A19.93 19.93 0 0 0 24 44c11.046 0 20-8.954 20-20S35.046 4 24 4Z"
+        fill="#fff" opacity=".15"/>
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M24 6C13.507 6 5 14.507 5 25c0 3.54.96 6.858 2.633 9.707L5.5 43l8.516-2.112A18.95 18.95 0 0 0 24 44c10.493 0 19-8.507 19-19S34.493 6 24 6Z"
+        fill="#fff"/>
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M24 8.5C14.888 8.5 7.5 15.888 7.5 25c0 3.227.91 6.244 2.49 8.8l.337.55-1.43 5.22 5.364-1.404.534.308A16.45 16.45 0 0 0 24 41.5c9.112 0 16.5-7.388 16.5-16.5S33.112 8.5 24 8.5Z"
+        fill="#25D366"/>
+      <path d="M19.462 17c-.343-.764-.703-.78-1.03-.793-.267-.011-.572-.01-.877-.01-.305 0-.8.115-1.22.57-.42.458-1.602 1.566-1.602 3.82s1.64 4.43 1.868 4.735c.229.305 3.168 5.072 7.817 6.908 3.866 1.524 4.651 1.22 5.49 1.144.84-.076 2.71-1.107 3.091-2.176.381-1.069.381-1.985.267-2.176-.114-.191-.419-.305-.877-.534-.458-.23-2.71-1.337-3.13-1.49-.42-.152-.725-.229-1.03.23-.305.457-1.181 1.488-1.448 1.793-.267.305-.534.343-.992.115-.458-.23-1.934-.713-3.685-2.274-1.362-1.214-2.282-2.714-2.549-3.172-.267-.458-.028-.706.2-.934.205-.205.458-.534.687-.8.229-.267.305-.458.458-.763.152-.305.076-.572-.038-.8-.115-.23-1.011-2.502-1.4-3.393Z"
+        fill="#fff"/>
+    </svg>
+    <span class="wa-label" id="waLabel">Chat on WhatsApp</span>
+  </a>
+
+</div>
+<!-- ── End WhatsApp Widget ────────────────────────────────────────── -->
+
+<!-- JS Files (FIXED ORDER) -->
+<script src="{% static 'assets/js/vendor/popper.js' %}"></script>
+<script src="{% static 'assets/js/vendor/bootstrap.min.js' %}"></script>
+
+<script src="{% static 'assets/js/plugins/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'assets/js/plugins/glightbox.min.js' %}"></script>
+
+<!-- Custom Script -->
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+<!-- ── WhatsApp Floating Widget JS ───────────────────────────────── -->
+<script>
+  let waCountry = 'uae';
+
+  const waNumbers = {
+    uae:  { num: '971582726046', flag: '🇦🇪', name: 'UAE',  msg: 'Hello 👋 I would like to enquire about your spare parts (UAE 🇦🇪)' },
+    oman: { num: '96874146046',  flag: '🇴🇲', name: 'Oman', msg: 'Hello 👋 I would like to enquire about your spare parts (Oman 🇴🇲)' }
+  };
+
+  function setCountry(c, el) {
+    waCountry = c;
+    document.querySelectorAll('.wa-toggle-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    updateWA();
+  }
+
+  function updateWA() {
+    const d = waNumbers[waCountry];
+    const link = 'https://wa.me/' + d.num + '?text=' + encodeURIComponent(d.msg);
+    document.getElementById('waBtn').href = link;
+    document.getElementById('waLabel').textContent = d.flag + ' Chat — ' + d.name;
+  }
+
+  updateWA();
+</script>
+<!-- ── End WhatsApp JS ────────────────────────────────────────────── -->
+
+</body>
+</html>

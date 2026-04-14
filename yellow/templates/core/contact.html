@@ -1,0 +1,424 @@
+{% extends "core/base.html" %}
+
+{% load static %}
+
+{% block title %}Yellow Spare Parts Trading | Contact Us{% endblock %}
+
+{% block content %}
+
+    <main class="main__content_wrapper">
+
+        <!-- Start breadcrumb section -->
+        <section class="breadcrumb__section breadcrumb__bg">
+            <div class="container">
+                <div class="row row-cols-1">
+                    <div class="col">
+                        <div class="breadcrumb__content text-center">
+                            <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                                <li class="breadcrumb__content--menu__items"><a href="{% url 'home' %}">Home</a></li>
+                                <li class="breadcrumb__content--menu__items"><span>Contact Us</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End breadcrumb section -->
+
+        <!-- Start contact section -->
+<section class="contact__section section--padding">
+    <div class="container">
+        <div class="contact__section--heading text-center mb-40">
+            <h2 class="contact__section--heading__maintitle">Get In Touch</h2>
+            <p class="contact__section--heading__desc">
+                We're here to help. Reach out to our team in Oman or UAE for spare parts inquiries, support, and partnership opportunities.
+            </p>
+        </div>
+
+        <div class="main__contact--area position__relative">
+
+            <!-- Contact Form -->
+            <div class="contact__form">
+                <h3 class="contact__form--title mb-30">Send Us a Message</h3>
+
+                <form class="contact__form--inner" onsubmit="return false;">
+                    {% csrf_token %}
+
+                    <div class="row">
+
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__form--list mb-20">
+                                <label class="contact__form--label">First Name *</label>
+                                <input class="contact__form--input" id="firstname" placeholder="Your First Name" type="text">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__form--list mb-20">
+                                <label class="contact__form--label">Last Name *</label>
+                                <input class="contact__form--input" id="lastname" placeholder="Your Last Name" type="text">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__form--list mb-20">
+                                <label class="contact__form--label">Phone Number *</label>
+                                <input class="contact__form--input" id="phone" placeholder="Phone number" type="text">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__form--list mb-20">
+                                <label class="contact__form--label">Email *</label>
+                                <input class="contact__form--input" id="email" placeholder="Email" type="text">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="contact__form--list mb-15">
+                                <label class="contact__form--label">Write Your Message *</label>
+                                <textarea class="contact__form--textarea" id="message" placeholder="Write Your Message"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- WhatsApp Buttons -->
+                   <div class="d-flex gap-3 mt-3">
+
+    <button type="button" onclick="sendToWhatsApp('uae')"
+        class="contact__form--btn primary__btn w-100 text-center">
+        🇦🇪 UAE
+    </button>
+
+    <button type="button" onclick="sendToWhatsApp('oman')"
+        class="contact__form--btn primary__btn w-100 text-center">
+        🇴🇲 Oman
+    </button>
+
+</div>
+
+                </form>
+            </div>
+
+            <!-- Contact Info (UNCHANGED) -->
+            <div class="contact__info border-radius-5">
+
+                <!-- Oman Office -->
+                <div class="contact__info--items">
+                    <h3 class="contact__info--content__title text-white mb-15">Oman Office</h3>
+                    <div class="contact__info--items__inner d-flex">
+                        <div class="contact__info--icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="31.57" height="31.13" viewBox="0 0 31.57 31.13">
+                                <path d="M5.323,14.341V24.718h4.985V14.341Zm9.969,0V24.718h4.985V14.341ZM2,32.13H33.57V27.683H2ZM25.262,14.341V24.718h4.985V14.341ZM17.785,1,2,8.412v2.965H33.57V8.412Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact__info--content">
+                            <p class="contact__info--content__desc text-white">Muscat, Oman</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UAE Office -->
+                <div class="contact__info--items">
+                    <h3 class="contact__info--content__title text-white mb-15">UAE Office</h3>
+                    <div class="contact__info--items__inner d-flex">
+                        <div class="contact__info--icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="31.57" height="31.13" viewBox="0 0 31.57 31.13">
+                                <path d="M5.323,14.341V24.718h4.985V14.341Zm9.969,0V24.718h4.985V14.341ZM2,32.13H33.57V27.683H2ZM25.262,14.341V24.718h4.985V14.341ZM17.785,1,2,8.412v2.965H33.57V8.412Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact__info--content">
+                            <p class="contact__info--content__desc text-white">Sharjah, UAE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="contact__info--items">
+                    <h3 class="contact__info--content__title text-white mb-15">Call Us</h3>
+                    <div class="contact__info--items__inner d-flex">
+                        <div class="contact__info--icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="31.568" height="31.128" viewBox="0 0 31.568 31.128">
+                                <path d="M26.676,16.564l7.892-7.782L26.676,1V5.669H20.362v6.226h6.314Zm3.157,7a18.162,18.162,0,0,1-5.635-.887,1.627,1.627,0,0,0-1.61.374l-3.472,3.424a23.585,23.585,0,0,1-10.4-10.257l3.472-3.44a1.48,1.48,0,0,0,.395-1.556,17.457,17.457,0,0,1-.9-5.556A1.572,1.572,0,0,0,10.1,4.113H4.578A1.572,1.572,0,0,0,3,5.669,26.645,26.645,0,0,0,29.832,32.128a1.572,1.572,0,0,0,1.578-1.556V25.124A1.572,1.572,0,0,0,29.832,23.568Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact__info--content">
+                            <p class="contact__info--content__desc text-white">
+                                🇴🇲 <a href="tel:+96874146046">+968 74146046</a><br>
+                                🇦🇪 <a href="tel:+971582726046">+971 5 82726046</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="contact__info--items">
+                    <h3 class="contact__info--content__title text-white mb-15">Email Address</h3>
+                    <div class="contact__info--items__inner d-flex">
+                        <div class="contact__info--icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="31.57" height="31.13" viewBox="0 0 31.57 31.13">
+                                <path d="M30.413,4H5.157C3.421,4,2.016,5.751,2.016,7.891L2,31.239c0,2.14,1.421,3.891,3.157,3.891H30.413c1.736,0,3.157-1.751,3.157-3.891V7.891C33.57,5.751,32.149,4,30.413,4Zm0,7.783L17.785,21.511,5.157,11.783V7.891l12.628,9.728L30.413,7.891Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact__info--content">
+                            <p class="contact__info--content__desc text-white">
+                                <a href="mailto:parts@yellowspare.com">parts@yellowspare.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- End contact section -->
+
+<!-- WhatsApp Script -->
+<script>
+function sendToWhatsApp(country) {
+
+    let fname = document.getElementById("firstname").value;
+    let lname = document.getElementById("lastname").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    let fullMessage = `Hello, I have an enquiry:
+
+Name: ${fname} ${lname}
+Phone: ${phone}
+Email: ${email}
+Message: ${message}`;
+
+    let encodedMessage = encodeURIComponent(fullMessage);
+
+    let number = (country === "uae") ? "971582726046" : "96874146046";
+
+    let url = `https://wa.me/${number}?text=${encodedMessage}`;
+
+    window.open(url, "_blank");
+}
+</script>
+        <!-- Start contact map area -->
+        <div class="contact__map--area section--padding pt-0">
+            <iframe
+                class="contact__map--iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14428.065939044748!2d58.5892!3d23.6145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e91ffa07e9c3a3b%3A0x4dc1db3bdf02f29c!2sMuscat%2C%20Oman!5e0!3m2!1sen!2som!4v1700000000000"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+        <!-- End contact map area -->
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+.categories__section {
+    padding: 60px 0;
+    background: #f5f5f5;
+}
+
+/* Heading Style */
+.brand__title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.brand__title span {
+    color: #F7C600;
+}
+
+.brand__subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 40px;
+}
+
+/* Card Design */
+.categories__card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    transition: 0.3s;
+}
+
+/* Image */
+.categories__card img {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    transition: 0.4s ease;
+}
+
+/* Hover */
+.categories__card:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay */
+.categories__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.categories__card:hover::after {
+    opacity: 1;
+}
+
+/* Glow */
+.categories__card:hover {
+    box-shadow: 0 0 20px rgba(237, 29, 36, 0.6);
+}
+
+/* Paragraph */
+.brand__desc {
+    text-align: center;
+    max-width: 850px;
+    margin: 40px auto 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.brand__desc strong {
+    color: #ed1d24;
+}
+</style>
+
+<!-- Start Brand Section -->
+<section class="categories__section">
+    <div class="container">
+
+        <!-- Brand Slider -->
+        <div class="swiper myCategorySwiper">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/Jetour_Logo.png' %}" alt="">
+                    </a>
+                </div>
+
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/changn - Copy.png' %}" alt="">
+                    </a>
+                </div>
+
+
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/foton-removebg-preview.png' %}" alt="">
+                    </a>
+                </div>
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/WhatsApp_Image_2026-04-01_at_3.30.02_PM-removebg-preview.png' %}" alt="">
+                    </a>
+                </div>
+
+                <div class="swiper-slide">
+                    <a href="{% url 'products' %}" class="categories__card">
+                        <img src="{% static 'assets/img/brand/maxus-removebg-preview.png' %}" alt="">
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- End Section -->
+
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+var swiper = new Swiper(".myCategorySwiper", {
+    slidesPerView: 5,
+    spaceBetween: 20,
+    loop: true,
+    speed: 1000,
+    autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+    },
+    breakpoints: {
+        0: { slidesPerView: 2 },
+        576: { slidesPerView: 3 },
+        768: { slidesPerView: 4 },
+        992: { slidesPerView: 5 }
+    }
+});
+</script>
+
+        <!-- Start shipping section -->
+        <section class="shipping__section">
+            <div class="container">
+                <div class="shipping__inner style2 d-flex">
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping1.webp' %}" alt="Genuine Parts">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Genuine Parts</h2>
+                            <p class="shipping__content--desc">OEM & premium aftermarket quality</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping2.webp' %}" alt="Support 24/7">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Support 24/7</h2>
+                            <p class="shipping__content--desc">Contact us any time of the day</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping3.webp' %}" alt="Fast Delivery">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Reliable Service</h2>
+<p class="shipping__content--desc">Committed to quality and support</p>
+                        </div>
+                    </div>
+                    <div class="shipping__items style2 d-flex align-items-center">
+                        <div class="shipping__icon">
+                            <img src="{% static 'assets/img/other/shipping4.webp' %}" alt="Competitive Pricing">
+                        </div>
+                        <div class="shipping__content">
+                            <h2 class="shipping__content--title h3">Competitive Pricing</h2>
+                            <p class="shipping__content--desc">Best value without compromising quality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End shipping section -->
+
+    </main>
+
+{% endblock %}
